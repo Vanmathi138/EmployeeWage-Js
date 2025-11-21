@@ -1,12 +1,12 @@
-// UC 4: Calculate Monthly Employee Wage
+// UC 5: Wages till total hours 160 or max 20 days
 
 const PART_TIME = 1;
 const FULL_TIME = 2;
 const PART_TIME_HOURS = 4;
 const FULL_TIME_HOURS = 8;
 const WAGE_PER_HOUR = 20;
-const WORKING_DAYS = 20;
-
+const MAX_WORKING_DAYS = 20;
+const MAX_WORKING_HOURS = 160;
 
 function getWorkHours(empCheck) {
     switch (empCheck) {
@@ -20,14 +20,23 @@ function getWorkHours(empCheck) {
 }
 
 let totalHours = 0;
+let totalDays = 0;
 
-for (let day = 1; day <= WORKING_DAYS; day++) {
-    let empCheck = Math.floor(Math.random() * 3); 
+while (totalHours < MAX_WORKING_HOURS && totalDays < MAX_WORKING_DAYS) {
+    totalDays++;
+    let empCheck = Math.floor(Math.random() * 3);
     let dailyHours = getWorkHours(empCheck);
+
+    if (totalHours + dailyHours > MAX_WORKING_HOURS) {
+        dailyHours = MAX_WORKING_HOURS - totalHours;
+    }
+
     totalHours += dailyHours;
-    console.log(`Day ${day}: Work Hours = ${dailyHours}`);
+    console.log(`Day ${totalDays}: Work Hours = ${dailyHours}`);
 }
 
-let monthlyWage = totalHours * WAGE_PER_HOUR;
-console.log("Total Work Hours in Month:", totalHours);
-console.log("Monthly Employee Wage: $" + monthlyWage);
+let totalWage = totalHours * WAGE_PER_HOUR;
+
+console.log("Total Days Worked:", totalDays);
+console.log("Total Work Hours:", totalHours);
+console.log("Total Employee Wage: $" + totalWage);
