@@ -1,11 +1,12 @@
-
-// Use Case 3: Refactor to get work hours using a function
+// UC 4: Calculate Monthly Employee Wage
 
 const PART_TIME = 1;
 const FULL_TIME = 2;
 const PART_TIME_HOURS = 4;
 const FULL_TIME_HOURS = 8;
 const WAGE_PER_HOUR = 20;
+const WORKING_DAYS = 20;
+
 
 function getWorkHours(empCheck) {
     switch (empCheck) {
@@ -18,10 +19,15 @@ function getWorkHours(empCheck) {
     }
 }
 
-let empCheck = Math.floor(Math.random() * 3);
-let empHours = getWorkHours(empCheck);
+let totalHours = 0;
 
-let dailyWage = empHours * WAGE_PER_HOUR;
+for (let day = 1; day <= WORKING_DAYS; day++) {
+    let empCheck = Math.floor(Math.random() * 3); 
+    let dailyHours = getWorkHours(empCheck);
+    totalHours += dailyHours;
+    console.log(`Day ${day}: Work Hours = ${dailyHours}`);
+}
 
-console.log("Employee Work Hours:", empHours);
-console.log("Daily Employee Wage: $" + dailyWage);
+let monthlyWage = totalHours * WAGE_PER_HOUR;
+console.log("Total Work Hours in Month:", totalHours);
+console.log("Monthly Employee Wage: $" + monthlyWage);
